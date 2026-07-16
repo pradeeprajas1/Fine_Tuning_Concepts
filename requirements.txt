@@ -1,0 +1,55 @@
+# Fine-tuning course dependencies
+# Install everything with:  pip install -r requirements.txt
+#
+# NOTE: Fine-tuning runs best on a GPU. If your laptop has no NVIDIA GPU,
+# use Google Colab (free): open the notebook, then Runtime -> Change runtime
+# type -> GPU. Everything below installs the same way on Colab (add a "!"
+# in front of pip inside a notebook cell).
+
+# Load models and tokenizers
+transformers
+
+# Load and prepare datasets
+datasets
+
+# LoRA / QLoRA (parameter-efficient fine-tuning)
+peft
+
+# SFTTrainer - the easy training loop (used in notebook 11)
+trl
+
+# Runs training smoothly on GPU/CPU
+accelerate
+
+# 4-bit quantization for QLoRA (notebook 10). GPU ONLY - skip on CPU/Windows.
+bitsandbytes
+
+# To run the notebooks
+notebook
+ipykernel
+
+# For the API in notebook 16
+fastapi
+uvicorn
+requests
+
+# ----------------------------------------------------------------------
+# HARDWARE
+#   - A GPU (NVIDIA) makes training fast. CPU works only for tiny demos.
+#   - QLoRA (4-bit / bitsandbytes) needs a GPU - it does not run on CPU.
+#   - Easiest path with no GPU: Google Colab (free GPU).
+#
+# THE RUNNING EXAMPLE
+#   All notebooks use a tiny model, HuggingFaceTB/SmolLM2-135M-Instruct,
+#   so demos are light and even work on CPU. Swap in a bigger model
+#   (TinyLlama, Llama-3, Mistral) once you have a GPU.
+#
+# NOTEBOOK ORDER / DEPENDENCIES
+#   11 creates the "finetuned_model" folder (the LoRA adapter).
+#   13, 14 use that adapter.  14 creates "merged_model".
+#   15, 16 use "merged_model".  So run them in order the first time.
+#
+#   16 (the API) is run from a terminal, not the notebook:
+#       uvicorn app:app --reload
+#   then open http://127.0.0.1:8000/docs
+# ----------------------------------------------------------------------
